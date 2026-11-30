@@ -7,7 +7,7 @@ function Login() {
     const navigate = useNavigate();
 
     const [logindata, setLogindata] = useState({
-        username: "",
+        email: "",
         password: ""
     });
 
@@ -17,7 +17,7 @@ function Login() {
             [e.target.name]: e.target.value
         });
     }
-
+  
     function formsubmit(e) {
         e.preventDefault();
 

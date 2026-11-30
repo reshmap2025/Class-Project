@@ -26,6 +26,7 @@ function App() {
 
                 {/* Existing Routes */}
                 <Route path="/" element={<Login />} />
+                <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/project" element={<Project />} />
                 <Route path="/tasks" element={<Tasks />} />
