@@ -102,7 +102,7 @@ function Register() {
 
                 <button
                     type="submit"
-                    className="w-full bg-blue-600 text-white p-4 rounded-full font-bold hover:bg-blue-700 transition duration-300"
+                    className="w-full bg-green-600 text-white p-4 rounded-full font-bold hover:bg-blue-700 transition duration-300"
                 >
                     Register
                 </button>
