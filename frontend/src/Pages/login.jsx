@@ -56,7 +56,7 @@ function Login() {
                     className="w-full p-4 rounded-xl border-2"
                 />
 
-                <button type="submit" className="w-full bg-blue-600 text-white p-4 rounded-full font-bold">
+                <button type="submit" className="w-full bg-green-600 text-white p-4 rounded-full font-bold">
                     Submit
                 </button>
 
