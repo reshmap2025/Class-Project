@@ -1,29 +1,29 @@
-const express = require("express")
-const cors = require("cors")
 
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const connectDB = require("./config/db")
-const dotenv = require("dotenv")
-dotenv.config()
-connectDB()
-const userRoutes = require("./routes/userRoutes")
+import connectDB from "./config/db.js";
+import userRoutes from "./routes/userRoutes.js";
 
+dotenv.config();
 
-const app = express()
+connectDB();
 
-app.use(cors())
-app.use(express.json())
+const app = express();
+
+app.use(cors());
+app.use(express.json());
 
 app.use("/api/users", userRoutes);
 
-app.get("/api/get", (req, res) =>{
+app.get("/api/get", (req, res) => {
     res.status(200).json({
         success: true,
-        message:"ok success"
-    })
-})
+        message: "ok success"
+    });
+});
 
-app.listen(5001,()=>{
-    console.log("server is running on the port 5001")
-
-})
+app.listen(5001, () => {
+    console.log("server is running on the port 5001");
+});
