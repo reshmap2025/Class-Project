@@ -40,7 +40,7 @@ app.use("/api/users", userRoutes);
 app.get("/api/get", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "ok success"
+        message: "ok success."
     });
 });
 
