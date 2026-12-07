@@ -1,31 +1,31 @@
+const mongoose = require("mongoose");
 
-import mongoose from "mongoose"
-
-const userSchema = new mongoose.Schema({
+const userSchema = mongoose.Schema({
     name: {
         type: String,
-        required: true,
-        minlength: [3, "Name should be minimum of 3 char"]
+        required: true
     },
     email: {
         type: String,
-        required: [true, "email is required"],
-        unique: true,
+        required: true,
         lowercase: true,
         trim: true
     },
     password: {
         type: String,
         required: true,
-        minlength: 8
+        minlength: 6,
+        trim: true
     },
     age: {
         type: Number,
-        min: 18,
-        required: true
-    }
+        required: true,
+        min: 18
+    },
+    role:{
+        type: String,
+        default: "user"
+    }  
+       
 })
-
-const User = mongoose.model("User", userSchema)
-
-export default User
+module.exports = mongoose.model("User", userSchema);

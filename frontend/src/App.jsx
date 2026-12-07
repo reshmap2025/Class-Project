@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+
 import Project from "./Pages/project";
 import Tasks from "./Pages/task";
 import Login from "./Pages/login";
@@ -11,23 +12,23 @@ import Dashboard from "./Pages/Dashboard";
 import Settings from "./Pages/Settings";
 import Team from "./Pages/Team";
 
-// Admin pages
-import Adminlayout from "./Pages/admin/Adminlayout";
-import AdminDashboard from "./Pages/admin/Dashboard";
-import AdminSettings from "./Pages/admin/Settings";
-import Userdetails from "./Pages/admin/Userdetails";
+
+import Adminlayout from "./Pages/admin/adminlayout";
+import AdminDashboard from "./Pages/admin/dashboard";
+import AdminSettings from "./Pages/admin/settings";
+import Userdetails from "./Pages/admin/userdetails";
 
 function App() {
-
     return (
         <BrowserRouter>
-
             <Routes>
 
-                {/* Existing Routes */}
+                {/* Login and Register */}
                 <Route path="/" element={<Login />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+
+                {/* User Routes */}
                 <Route path="/project" element={<Project />} />
                 <Route path="/tasks" element={<Tasks />} />
                 <Route path="/calender" element={<Calender />} />
@@ -36,18 +37,14 @@ function App() {
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/team" element={<Team />} />
 
-                {/* Admin Parent Route */}
+                {/* Admin Routes */}
                 <Route path="/admin" element={<Adminlayout />}>
-
-                    {/* Admin Child Routes */}
                     <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="settings" element={<AdminSettings />} />
                     <Route path="userdetails" element={<Userdetails />} />
-
                 </Route>
 
             </Routes>
-
         </BrowserRouter>
     );
 }

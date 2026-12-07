@@ -1,68 +1,111 @@
-
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
+import API from '../components/api';
 
 function Login() {
 
-    const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-    const [logindata, setLogindata] = useState({
-        email: "",
-        password: ""
-    });
+  const navigate = useNavigate();
 
-    function handlechange(e) {
-        setLogindata({
-            ...logindata,
-            [e.target.name]: e.target.value
-        });
+  async function formsubmit(e) {
+    e.preventDefault();
+
+    try {
+      const response = await API.post("/api/auth/login", {
+        email,
+        password
+      });
+
+      if (response.data.success === true) {
+
+        
+        localStorage.setItem("token", response.data.token);
+
+        
+        const decoded = jwtDecode(response.data.token);
+
+        console.log(decoded);
+
+        
+        if (decoded.role === "admin") {
+          navigate("/admin/dashboard");
+        } else {
+          navigate("/userdetails");
+        }
+
+      } else {
+        alert(response.data.message);
+      }
+
+    } catch (error) {
+
+      console.log("Login Error:", error);
+      console.log("Server Response:", error.response?.data);
+      console.log("Status:", error.response?.status);
+
+      alert(error.response?.data?.message || error.message);
     }
-  
-    function formsubmit(e) {
-        e.preventDefault();
+  }
 
-        navigate("/dashboard", {
-            state: logindata
-        });
-    }
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
 
-    return (
-        <div className="min-h-screen bg-sky-400 flex items-center justify-center">
-            <form onSubmit={formsubmit} className="bg-sky-100 w-96 p-10 rounded-2xl shadow-2xl flex flex-col gap-5">
+      <div className="w-full max-w-sm bg-white p-8 rounded-lg shadow-md">
 
-                <h1 className="text-3xl font-bold text-center text-blue-700">
-                    Login
-                </h1>
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Login
+        </h2>
 
-                <label>Username</label>
-                <input
-                    type="text"
-                    placeholder="Enter your username"
-                    required
-                    name="username"
-                    value={logindata.username}
-                    onChange={handlechange}
-                    className="w-full p-4 rounded-xl border-2"
-                />
+        <form onSubmit={formsubmit}>
 
-                <label>Password</label>
-                <input
-                    type="password"
-                    placeholder="Enter your password"
-                    required
-                    name="password"
-                    value={logindata.password}
-                    onChange={handlechange}
-                    className="w-full p-4 rounded-xl border-2"
-                />
+          {/* Email */}
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">
+              Email ID
+            </label>
 
-                <button type="submit" className="w-full bg-blue-600 text-white p-4 rounded-full font-bold">
-                    Submit
-                </button>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full border border-gray-300 p-2 rounded-md outline-none focus:border-blue-500"
+            />
+          </div>
 
-            </form>
-        </div>
-    );
+          {/* Password */}
+          <div className="mb-6">
+            <label className="block text-gray-700 mb-2">
+              Password
+            </label>
+
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full border border-gray-300 p-2 rounded-md outline-none focus:border-blue-500"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="w-full bg-red-600 text-white p-2 rounded-md hover:bg-red-700"
+          >
+            Submit
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  );
 }
 
 export default Login;

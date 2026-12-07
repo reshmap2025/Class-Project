@@ -1,117 +1,110 @@
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { registerschema } from "../components/formschema/registerschema";
+import { registerSchema } from "../components/formschema/registerschema";
 import { useNavigate } from "react-router-dom";
-import API from "../components/formschema/api";
+import API from "../components/api";
 
 function Register() {
-
     const navigate = useNavigate();
 
-    const { register, handleSubmit, formState: { errors } } = useForm({
-        resolver: zodResolver(registerschema)
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: zodResolver(registerSchema)
     });
 
     const onSubmit1 = async (data) => {
-        console.log(data);
+        console.log("Register Data:", data);
+
         try {
-            const response = await API.post("/api/users/register", data);
+            const response = await API.post("/api/auth/register", data);
+
+            console.log("Server Response:", response.data);
 
             if (response.data.success === true) {
-                alert("register success");
-                navigate("/login");
+                alert("Registration successful!");
+                navigate("/");
             } else {
-                console.log(response.data);
+                alert(response.data.message);
             }
+
         } catch (error) {
-            console.log(error.response?.data || error.message);
+            console.log(
+                "Registration Error:",
+                error.response?.data || error.message
+            );
+
+            console.log("Status:", error.response?.status);
+
+            alert(
+                error.response?.data?.message ||
+                error.message ||
+                "Registration failed"
+            );
         }
-    }
+    };
 
     return (
-        <div className="min-h-screen bg-sky-400 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 flex justify-center items-center p-4">
 
             <form
                 onSubmit={handleSubmit(onSubmit1)}
-                className="bg-sky-100 p-10 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-5"
+                className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-2"
             >
 
-                <h1 className="text-3xl font-bold text-center text-blue-700">
-                    Registration
+                <h1 className="text-3xl font-bold text-center text-indigo-700 mb-6">
+                    REGISTER
                 </h1>
 
-                <div className="flex flex-col gap-2">
-                    <label className="text-lg font-semibold text-gray-700">
-                        Name
-                    </label>
+                <input
+                    type="text"
+                    placeholder="Enter your name"
+                    {...register("name")}
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
+                />
 
-                    <input
-                        type="text"
-                        placeholder="Enter your name"
-                        {...register("name")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
-                    />
+                <p className="text-red-500 text-sm">
+                    {errors.name?.message}
+                </p>
 
-                    <p className="text-red-600 text-sm">
-                        {errors.name?.message}
-                    </p>
-                </div>
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                    {...register("email")}
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
+                />
 
-                <div className="flex flex-col gap-2">
-                    <label className="text-lg font-semibold text-gray-700">
-                        Email
-                    </label>
+                <p className="text-red-500 text-sm">
+                    {errors.email?.message}
+                </p>
 
-                    <input
-                        type="email"
-                        placeholder="Enter your email"
-                        {...register("email")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
-                    />
+                <input
+                    type="password"
+                    placeholder="Enter your password"
+                    {...register("password")}
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
+                />
 
-                    <p className="text-red-600 text-sm">
-                        {errors.email?.message}
-                    </p>
-                </div>
+                <p className="text-red-500 text-sm">
+                    {errors.password?.message}
+                </p>
 
-                <div className="flex flex-col gap-2">
-                    <label className="text-lg font-semibold text-gray-700">
-                        Password
-                    </label>
+                <input
+                    type="number"
+                    placeholder="Enter your age"
+                    {...register("age", { valueAsNumber: true })}
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
+                />
 
-                    <input
-                        type="password"
-                        placeholder="Enter your password"
-                        {...register("password")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
-                    />
-
-                    <p className="text-red-600 text-sm">
-                        {errors.password?.message}
-                    </p>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                    <label className="text-lg font-semibold text-gray-700">
-                        Age
-                    </label>
-
-                    <input
-                        type="number"
-                        placeholder="Enter your age"
-                        {...register("age")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
-                    />
-
-                    <p className="text-red-600 text-sm">
-                        {errors.age?.message}
-                    </p>
-                </div>
+                <p className="text-red-500 text-sm">
+                    {errors.age?.message}
+                </p>
 
                 <button
                     type="submit"
-                    className="w-full bg-green-600 text-white p-4 rounded-full font-bold hover:bg-blue-700 transition duration-300"
+                    className="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md mt-3"
                 >
                     Register
                 </button>

@@ -1,11 +1,33 @@
+const express = require("express");
+const router = express.Router();
 
-import express from "express"
-import { registerUser, loginUser, getusers } from "../controller/userController.js"
+const {
+    getusers,
+    getMyDetails,
+    updateuserprofile
+} = require("../controller/userController");
 
-const router = express.Router()
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizerole = require("../middleware/rolemiddleware");
+router.get(
+    "/getusers",
+    authmiddleware,
+    authorizerole("admin"),
+    getusers
+);
 
-router.post("/register", registerUser)
-router.post("/login", loginUser)
-router.get("/getusers", getusers)
 
-export default router
+router.get(
+    "/mydetails",
+    authmiddleware,
+    getMyDetails
+);
+
+router.patch(
+    "/updateuser",
+    authmiddleware,
+    authorizerole("admin"),
+    updateuserprofile
+);
+
+module.exports = router;
