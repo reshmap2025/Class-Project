@@ -1,6 +1,4 @@
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import { HashRouter, Routes, Route } from "react-router-dom";
 
 import Project from "./Pages/project";
 import Tasks from "./Pages/task";
@@ -12,7 +10,6 @@ import Dashboard from "./Pages/Dashboard";
 import Settings from "./Pages/Settings";
 import Team from "./Pages/Team";
 
-
 import Adminlayout from "./Pages/admin/adminlayout";
 import AdminDashboard from "./Pages/admin/dashboard";
 import AdminSettings from "./Pages/admin/settings";
@@ -20,7 +17,7 @@ import Userdetails from "./Pages/admin/userdetails";
 
 function App() {
     return (
-        <BrowserRouter>
+        <HashRouter>
             <Routes>
 
                 {/* Login and Register */}
@@ -45,7 +42,7 @@ function App() {
                 </Route>
 
             </Routes>
-        </BrowserRouter>
+        </HashRouter>
     );
 }
 
