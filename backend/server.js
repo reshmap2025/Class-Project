@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -15,25 +14,14 @@ const limiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
 
-const allowedOrigins = [
-    "http://localhost:5173",
-    "https://class-project-9s76.vercel.app",
-    "https://class-project-v48d.vercel.app"
-];
+connectDB();
 
-const corsOptions = {
-    origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error("Not allowed by CORS"));
-        }
-    },
-    methods: ["GET", "POST", "PUT", "DELETE"],
+app.use(cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
-};
+}));
 
-app.use(cors(corsOptions));
 app.use(express.json());
 app.use(limiter);
 
@@ -49,17 +37,10 @@ app.get("/api/get", (req, res) => {
 
 app.use(errorMiddleware);
 
-const startServer = async () => {
-    try {
-        await connectDB();
+if (process.env.NODE_ENV !== "production") {
+    app.listen(5000, () => {
+        console.log("Server is running on port 5000");
+    });
+}
 
-        app.listen(5000, () => {
-            console.log("Server is running on port 5000");
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
-};
-
-startServer();
+module.exports = app;
