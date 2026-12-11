@@ -11,19 +11,19 @@ const taskSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    nurseName: {
+    userName: {
       type: String,
       required: true,
     },
-    floor: {
+    title: {
       type: String,
       required: true,
     },
-    taskDescription: {
+    description: {
       type: String,
       required: true,
     },
-    timeSlot: {
+    deadline: {
       type: String,
       required: true,
     },

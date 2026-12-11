@@ -2,9 +2,9 @@ const Task = require("../models/Task");
 
 exports.createTask = async (req, res) => {
   try {
-    const { userId, nurseName, floor, taskDescription, timeSlot, status } = req.body;
+    const { userId, userName, title, description, deadline, status } = req.body;
 
-    if (!userId || !nurseName || !floor || !taskDescription || !timeSlot) {
+    if (!userId || !userName || !title || !description || !deadline) {
       return res.status(400).json({ success: false, message: "All fields are required" });
     }
 
@@ -13,10 +13,10 @@ exports.createTask = async (req, res) => {
     const newTask = await Task.create({
       taskId,
       userId: userId.trim(),
-      nurseName,
-      floor,
-      taskDescription,
-      timeSlot,
+      userName,
+      title,
+      description,
+      deadline,
       status: status || "Pending",
     });
 
@@ -55,11 +55,11 @@ exports.deleteTask = async (req, res) => {
 exports.updateTask = async (req, res) => {
   try {
     const { taskId } = req.params;
-    const { nurseName, floor, taskDescription, timeSlot, status } = req.body;
+    const { userName, title, description, deadline, status } = req.body;
 
     const updatedTask = await Task.findOneAndUpdate(
       { taskId },
-      { nurseName, floor, taskDescription, timeSlot, status },
+      { userName, title, description, deadline, status },
       { new: true }
     );
 
