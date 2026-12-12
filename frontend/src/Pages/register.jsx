@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerSchema } from "../components/formschema/registerschema";
@@ -16,46 +17,34 @@ function Register() {
     });
 
     const onSubmit1 = async (data) => {
-        console.log("Register Data:", data);
-
         try {
             const response = await API.post("/api/auth/register", data);
 
-            console.log("Server Response:", response.data);
-
             if (response.data.success === true) {
-                alert("Registration successful!");
-                navigate("/");
+                alert("Admin Registration successful!");
+                navigate("/login");
             } else {
                 alert(response.data.message);
             }
 
         } catch (error) {
-            console.log(
-                "Registration Error:",
-                error.response?.data || error.message
-            );
-
-            console.log("Status:", error.response?.status);
-
             alert(
                 error.response?.data?.message ||
-                error.message ||
                 "Registration failed"
             );
         }
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 flex justify-center items-center p-4">
+        <div className="min-h-screen bg-[#FFF6F8] flex justify-center items-center p-4">
 
             <form
                 onSubmit={handleSubmit(onSubmit1)}
                 className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-2"
             >
 
-                <h1 className="text-3xl font-bold text-center text-indigo-700 mb-6">
-                    REGISTER
+                <h1 className="text-3xl font-bold text-center text-[#60434F] mb-6">
+                    ADMIN REGISTER
                 </h1>
 
                 <input
@@ -104,9 +93,9 @@ function Register() {
 
                 <button
                     type="submit"
-                    className="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md mt-3"
+                    className="w-full bg-[#60434F] text-white p-3 rounded-lg font-semibold hover:bg-[#29242A] mt-3"
                 >
-                    Register
+                    Admin Register
                 </button>
 
             </form>

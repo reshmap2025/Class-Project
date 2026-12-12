@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode';
-import API from '../components/api';
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
   async function formsubmit(e) {
@@ -18,41 +18,49 @@ function Login() {
       });
 
       if (response.data.success === true) {
-        localStorage.setItem("token", response.data.token);
-        const decoded = jwtDecode(response.data.token);
+        const user = response.data.data;
 
-        localStorage.setItem("userId", decoded.id);
-        localStorage.setItem("role", decoded.role || "user");
-        localStorage.setItem("userName", response.data.data?.name || "");
+        if (user.role !== "admin") {
+          alert("This login is only for Admin");
+          return;
+        }
 
-        navigate("/user/dashboard");
+        alert("Admin Login Successful!");
+        navigate("/project");
+
       } else {
         alert(response.data.message);
       }
+
     } catch (error) {
-      alert(error.response?.data?.message || error.message);
+      alert(
+        error.response?.data?.message ||
+        "Login failed"
+      );
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-gray-100">
-        
+    <div className="min-h-screen bg-[#FFF6F8] flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+
         <div className="text-center mb-8">
-          <span className="bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+          <span className="bg-[#F4C9D5] text-[#60434F] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
             Task Management System
           </span>
-          <h2 className="text-3xl font-extrabold text-gray-900 mt-3">
+
+          <h2 className="text-3xl font-extrabold text-[#29242A] mt-4">
             ADMIN LOGIN
           </h2>
-          <p className="text-sm text-gray-500 mt-1">
-            Sign in to access your task dashboard
+
+          <p className="text-sm text-gray-500 mt-2">
+            Sign in to access your account
           </p>
         </div>
 
         <form onSubmit={formsubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+            <label className="block text-sm font-semibold text-[#60434F] mb-1.5">
               Email ID
             </label>
             <input
@@ -61,12 +69,12 @@ function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full border border-gray-300 px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              className="w-full border border-gray-300 px-4 py-3 rounded-xl"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+            <label className="block text-sm font-semibold text-[#60434F] mb-1.5">
               Password
             </label>
             <input
@@ -75,25 +83,25 @@ function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full border border-gray-300 px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              className="w-full border border-gray-300 px-4 py-3 rounded-xl"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-indigo-500/30 transition duration-300"
+            className="w-full bg-[#60434F] hover:bg-[#29242A] text-white font-bold py-3 rounded-xl"
           >
-            Login to User Dashboard
+            Admin Login
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-gray-100 text-center">
+        <div className="mt-6 text-center">
           <button
             type="button"
-            onClick={() => navigate("/admin/dashboard")}
-            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline"
+            onClick={() => navigate("/register")}
+            className="text-sm font-semibold text-[#60434F] underline"
           >
-            Go to Admin Task Allocation →
+            New Admin? Register here
           </button>
         </div>
 

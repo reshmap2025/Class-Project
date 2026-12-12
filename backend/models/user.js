@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const userSchema = mongoose.Schema({
@@ -9,7 +10,8 @@ const userSchema = mongoose.Schema({
         type: String,
         required: true,
         lowercase: true,
-        trim: true
+        trim: true,
+        unique: true
     },
     password: {
         type: String,
@@ -22,14 +24,15 @@ const userSchema = mongoose.Schema({
         required: true,
         min: 18
     },
-    role:{
+    role: {
         type: String,
+        enum: ["admin", "user"],
         default: "user"
     },
-    profilePhotoKey:{
+    profilePhotoKey: {
         type: String,
         default: null
-    },
-       
-})
+    }
+});
+
 module.exports = mongoose.model("User", userSchema);

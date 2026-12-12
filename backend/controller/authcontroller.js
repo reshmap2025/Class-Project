@@ -1,11 +1,6 @@
 
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const dotenv = require("dotenv");
-
-dotenv.config();
-
 
 const registerUser = async (req, res) => {
     try {
@@ -33,18 +28,21 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
-            age
+            age,
+            role: "admin"
         });
 
         await data.save();
 
         res.status(201).json({
             success: true,
-            message: "Stored successfully",
+            message: "Admin registered successfully",
             data: {
+                _id: data._id,
                 name: data.name,
                 email: data.email,
-                age: data.age
+                age: data.age,
+                role: data.role
             }
         });
 
@@ -57,9 +55,7 @@ const registerUser = async (req, res) => {
     }
 };
 
-
-
-const loginUser = async (req, res, next) => {
+const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -91,17 +87,6 @@ const loginUser = async (req, res, next) => {
             });
         }
 
-        const token = jwt.sign(
-            {
-                id: user._id,
-                role: user.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: process.env.JWT_EXPIRE || "1d"
-            }
-        );
-
         res.status(200).json({
             success: true,
             message: "Login successful",
@@ -111,16 +96,16 @@ const loginUser = async (req, res, next) => {
                 email: user.email,
                 age: user.age,
                 role: user.role
-            },
-            token: token
+            }
         });
 
     } catch (error) {
-        next(error);
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
 };
-
-
 
 module.exports = {
     registerUser,

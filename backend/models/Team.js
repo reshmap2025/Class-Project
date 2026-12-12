@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const teamSchema = new mongoose.Schema(
@@ -10,19 +11,19 @@ const teamSchema = new mongoose.Schema(
     teamName: {
       type: String,
       required: true,
+      trim: true,
     },
     teamLead: {
       type: String,
       required: true,
+      trim: true,
     },
-    department: {
-      type: String,
-      required: true,
-    },
-    members: {
-      type: String,
-      required: true,
-    },
+    members: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
   },
   { timestamps: true }
 );

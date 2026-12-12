@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const taskSchema = new mongoose.Schema(
@@ -7,13 +8,20 @@ const taskSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    userId: {
-      type: String,
+    project: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Project",
       required: true,
     },
-    userName: {
+    team: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Team",
+      required: true,
+    },
+    assignedTo: {
       type: String,
       required: true,
+      trim: true,
     },
     title: {
       type: String,
